@@ -9,6 +9,11 @@ function openWhatsApp(message) {
 }
 
 function notifyWhatsApp(formData) {
-  const message = '*New Inquiry from Gamewiztech ZA Website*\n\n*Name:* ' + formData.name + '\n*Email:* ' + formData.email + '\n*Subject:* ' + formData.subject + '\n*Message:* ' + formData.message;
+  const message = '*New Inquiry from Gamewiztech ZA Website*\n\n'
+    + '*Name:* ' + formData.name + '\n'
+    + '*Email:* ' + formData.email + '\n'
+    + (formData.service ? '*Service:* ' + formData.service + '\n' : '')
+    + '*Subject:* ' + formData.subject + '\n'
+    + '*Message:* ' + formData.message;
   openWhatsApp(message);
 }
