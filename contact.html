@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://dev.to; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Contact — Gamewiztech ZA</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261221c">
 </head>
 <body>
   <header>
@@ -35,6 +35,10 @@
   <section class="section">
     <div class="container">
       <div class="contact-form">
+        <div id="serviceBanner" class="service-banner" hidden>
+          <span class="service-banner-label">Service requested</span>
+          <strong id="serviceBannerName"></strong>
+        </div>
         <form id="contactForm">
           <div class="form-group">
             <label for="name">Name</label>
@@ -43,6 +47,17 @@
           <div class="form-group">
             <label for="email">Email</label>
             <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="service">Service</label>
+            <select id="service">
+              <option value="">Not sure / General enquiry</option>
+              <option value="Managed IT Services">Managed IT Services</option>
+              <option value="Web Designing">Web Designing</option>
+              <option value="Graphic Designing">Graphic Designing</option>
+              <option value="Website Hosting &amp; Maintenance">Website Hosting &amp; Maintenance</option>
+              <option value="Upgrades (RAM Memory / Storage)">Upgrades (RAM Memory / Storage)</option>
+            </select>
           </div>
           <div class="form-group">
             <label for="subject">Subject</label>
@@ -107,7 +122,7 @@
   </div>
 
   <script src="js/cart.js"></script>
-  <script src="js/whatsapp.js"></script>
+  <script src="js/whatsapp.js?v=20261221c"></script>
   <script src="js/darkmode.js"></script>
   <script>
     // Pre-fill form if coming from checkout
@@ -116,6 +131,34 @@
       document.getElementById('subject').value = 'Order Inquiry';
       document.getElementById('message').value = 'I would like to order: ' + params.get('order') + '\nTotal: ' + params.get('total');
     }
+
+    // Service requested from the Services page (contact.html?service=...)
+    const SERVICE_MAP = {
+      'managed-it': 'Managed IT Services',
+      'web-design': 'Web Designing',
+      'graphic-design': 'Graphic Designing',
+      'hosting': 'Website Hosting & Maintenance',
+      'upgrades': 'Upgrades (RAM Memory / Storage)'
+    };
+    const serviceSelect = document.getElementById('service');
+    const serviceBanner = document.getElementById('serviceBanner');
+    const serviceBannerName = document.getElementById('serviceBannerName');
+
+    function showServiceBanner() {
+      if (serviceSelect.value) {
+        serviceBannerName.textContent = serviceSelect.value;
+        serviceBanner.hidden = false;
+      } else {
+        serviceBanner.hidden = true;
+      }
+    }
+
+    const requested = SERVICE_MAP[params.get('service') || ''];
+    if (requested) {
+      serviceSelect.value = requested;
+    }
+    showServiceBanner();
+    serviceSelect.addEventListener('change', showServiceBanner);
 
     // Form submission via Formspree (free) with spam protection
     const formStart = Date.now();
@@ -130,6 +173,7 @@
       const data = {
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
+        service: serviceSelect.value || 'General enquiry',
         subject: document.getElementById('subject').value,
         message: document.getElementById('message').value
       };
