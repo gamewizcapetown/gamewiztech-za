@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://dev.to; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Gaming Products — Gamewiztech ZA</title>
-  <link rel="stylesheet" href="css/style.css?v=20261221c">
+  <title>Products — Gamewiztech ZA</title>
+  <link rel="stylesheet" href="css/style.css?v=20261227a">
 </head>
 <body>
   <header>
@@ -27,114 +27,66 @@
 
   <section class="hero" style="padding: 3rem 0;">
     <div class="container">
-      <h1>Gaming Products</h1>
-      <p>Premium gaming gear and accessories. Power up your setup.</p>
+      <h1>Products</h1>
+      <p>Gaming, cellphone, computer and electronic accessories — browse our full range.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section catalog-section">
     <div class="container">
-      <h2 class="section-title">Gaming PCs</h2>
-      <div class="grid">
-        <div class="card out-of-stock">
-          <div class="product-img">&#128187;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Nexus Pro Gaming PC</h3>
-          <p>RTX 5070 | Ryzen 7 9800X3D | 32GB DDR5 | 1TB NVMe</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#128187;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Nexus Elite Gaming PC</h3>
-          <p>RTX 5090 | Ryzen 9 9950X | 64GB DDR5 | 2TB NVMe</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card">
-          <div class="product-img" style="background-image: url('images/nexus-lite.jpg'); background-size: cover; background-position: center; text-shadow: none;"></div>
-          <h3>Nexus Lite Gaming PC</h3>
-          <p>Intel Arc B580 12GB | Xeon E5 2680 v4 14 Cores 28 Threads | 16GB DDR4 | 1.25TB SSD | Wi-Fi</p>
-          <div class="price">R14,999 <span class="usd-price">(~$917)</span></div>
-          <button class="btn" onclick="addToCart('gaming-pc-3','Nexus Lite Gaming PC',14999)">Add to Cart</button>
-        </div>
+      <div class="catalog-note" role="note">
+        <strong>Stock status</strong> is synced from our supplier's live catalogue — every item is labelled
+        <span class="legend in">In Stock</span> or <span class="legend out">Out of Stock</span>.
+        Prices are <strong>average Cape Town retail prices</strong> in South African Rand (ZAR).
+        <span id="catalogUpdated"></span>
       </div>
-    </div>
-  </section>
 
-  <section class="section" style="background: #f8f9fa;">
-    <div class="container">
-      <h2 class="section-title">Peripherals</h2>
-      <div class="grid">
-        <div class="card out-of-stock">
-          <div class="product-img">&#127911;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>HyperSound X7 Headset</h3>
-          <p>7.1 Surround | Noise-Cancelling | Wireless | 40h Battery</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#127911;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>HyperSound X5 Headset</h3>
-          <p>Stereo | Wired | RGB | Detachable Mic</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#9000;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Quantum Mechanical KB</h3>
-          <p>Hot-Swappable | Gateron Switches | RGB | Aluminum Frame</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#9000;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Strike TKL Keyboard</h3>
-          <p>Tenkeyless | Cherry MX Blue | RGB | PBT Keycaps</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#128433;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Viper X Mouse</h3>
-          <p>26K DPI | Wireless | 58g | 80h Battery</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#128433;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Storm X Mouse</h3>
-          <p>12K DPI | Wired | RGB | 6 Buttons</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="catalog-layout">
+        <aside class="catalog-sidebar" aria-label="Product categories">
+          <h2 class="catalog-sidebar-title">Categories</h2>
+          <ul id="categoryList" class="category-list"></ul>
+        </aside>
 
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title">Accessories</h2>
-      <div class="grid">
-        <div class="card out-of-stock">
-          <div class="product-img">&#128196;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Glacier XXL Mouse Pad</h3>
-          <p>900x400mm | Stitched Edges | Waterproof Base</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#128161;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>RGB Strip Kit</h3>
-          <p>2m | Addressable LEDs | App Control | Sync Ready</p>
-          <button class="btn" disabled>Out of Stock</button>
-        </div>
-        <div class="card out-of-stock">
-          <div class="product-img">&#128188;</div>
-          <span class="stock-badge">&#128683; Out of Stock</span>
-          <h3>Cable Management Kit</h3>
-          <p>Sleeved Cables | Velcro Ties | Cable Sleeves | Combs</p>
-          <button class="btn" disabled>Out of Stock</button>
+        <div class="catalog-main">
+          <div class="catalog-toolbar">
+            <div class="toolbar-row">
+              <label class="toolbar-field toolbar-search">
+                <span class="sr-only">Search products</span>
+                <input type="search" id="productSearch" placeholder="Search products, e.g. USB cable, charger, controller…" autocomplete="off">
+              </label>
+              <label class="toolbar-field toolbar-cat-mobile">
+                <span class="sr-only">Category</span>
+                <select id="mobileCategorySelect" aria-label="Category"></select>
+              </label>
+              <label class="toolbar-field">
+                <span class="sr-only">Sort products</span>
+                <select id="productSort" aria-label="Sort products">
+                  <option value="default">Sort: Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="name-asc">Name: A–Z</option>
+                  <option value="name-desc">Name: Z–A</option>
+                </select>
+              </label>
+            </div>
+            <div class="toolbar-row toolbar-row-2">
+              <div class="stock-filter" id="stockFilter" role="group" aria-label="Filter by stock status">
+                <button type="button" class="stock-btn active" data-stock="all" aria-pressed="true">All</button>
+                <button type="button" class="stock-btn" data-stock="in" aria-pressed="false">In Stock</button>
+                <button type="button" class="stock-btn" data-stock="out" aria-pressed="false">Out of Stock</button>
+              </div>
+              <div id="resultCount" class="result-count" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="productGrid" class="product-grid"></div>
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-icon">&#128269;</div>
+            <h3>No products match your filters</h3>
+            <p>Try a different search term, category, or stock filter.</p>
+            <button type="button" class="btn" id="clearFilters">Clear filters</button>
+          </div>
+          <nav id="pagination" class="pagination" aria-label="Product pages"></nav>
         </div>
       </div>
     </div>
@@ -160,7 +112,7 @@
       <button class="cart-modal-close" onclick="hideCart()">&times;</button>
     </div>
     <div id="cart-items-list"></div>
-    <div class="cart-total">Total: <span id="cart-total-price">$0.00</span></div>
+    <div class="cart-total">Total: <span id="cart-total-price">R0.00</span></div>
     <div class="cart-actions">
       <button class="btn btn-outline" onclick="hideCart()">Continue Shopping</button>
       <button class="btn" onclick="checkout()">Proceed to Checkout</button>
@@ -170,6 +122,8 @@
   <script src="js/cart.js"></script>
   <script src="js/whatsapp.js?v=20261221c"></script>
   <script src="js/darkmode.js"></script>
+  <script src="js/cgc-data.js?v=20261227a"></script>
+  <script src="js/products.js?v=20261227a"></script>
   <a class="email-float" href="mailto:Gamewizcapetown@gmail.com" aria-label="Email Gamewiztech ZA">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path fill="#fff" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
