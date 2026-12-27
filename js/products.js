@@ -141,12 +141,19 @@
   }
 
   function applySort(list) {
-    if (state.sort === 'default') return list;
     var arr = list.slice();
-    if (state.sort === 'price-asc') arr.sort(function (a, b) { return a.price - b.price; });
-    else if (state.sort === 'price-desc') arr.sort(function (a, b) { return b.price - a.price; });
-    else if (state.sort === 'name-asc') arr.sort(function (a, b) { return a.name.localeCompare(b.name); });
-    else if (state.sort === 'name-desc') arr.sort(function (a, b) { return b.name.localeCompare(a.name); });
+    function cmp(a, b) {
+      // Out-of-stock products always last
+      var ao = a.stock ? 0 : 1;
+      var bo = b.stock ? 0 : 1;
+      if (ao !== bo) return ao - bo;
+      if (state.sort === 'price-asc') return a.price - b.price;
+      if (state.sort === 'price-desc') return b.price - a.price;
+      if (state.sort === 'name-asc') return a.name.localeCompare(b.name);
+      if (state.sort === 'name-desc') return b.name.localeCompare(a.name);
+      return 0; // default: preserve original order (stable sort)
+    }
+    arr.sort(cmp);
     return arr;
   }
 
