@@ -169,7 +169,6 @@
       '<h3 class="product-name">' + esc(p.name) + '</h3>' +
       '<p class="product-cat">' + catLine + '</p>' +
       '<div class="price">' + fmtRand(p.price) + ' <span class="usd-price">(~$' + usd + ')</span></div>' +
-      '<div class="price-note">Avg. Cape Town retail</div>' +
       button +
       '</article>';
   }
