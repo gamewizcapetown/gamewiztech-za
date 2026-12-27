@@ -25,10 +25,17 @@
     </div>
   </header>
 
-  <section class="hero" style="padding: 3rem 0;">
+  <section class="hero hero-products" style="padding: 3rem 0 2.2rem;">
     <div class="container">
       <h1>Products</h1>
       <p>Gaming, cellphone, computer and electronic accessories — browse our full range.</p>
+      <div class="hero-cat-picker">
+        <label class="hero-cat-label" for="mobileCategorySelect"><span class="hero-cat-icon">&#128722;</span> Browse by Category</label>
+        <select id="mobileCategorySelect" class="hero-cat-select" aria-label="Choose a category">
+          <option value="">All Products</option>
+        </select>
+        <p class="hero-cat-hint">Pick a category to jump straight to what you need.</p>
+      </div>
     </div>
   </section>
 
@@ -53,10 +60,6 @@
               <label class="toolbar-field toolbar-search">
                 <span class="sr-only">Search products</span>
                 <input type="search" id="productSearch" placeholder="Search products, e.g. USB cable, charger, controller…" autocomplete="off">
-              </label>
-              <label class="toolbar-field toolbar-cat-mobile">
-                <span class="sr-only">Category</span>
-                <select id="mobileCategorySelect" aria-label="Category"></select>
               </label>
               <label class="toolbar-field">
                 <span class="sr-only">Sort products</span>
@@ -123,7 +126,7 @@
   <script src="js/whatsapp.js?v=20261221c"></script>
   <script src="js/darkmode.js"></script>
   <script src="js/cgc-data.js?v=20261227a"></script>
-  <script src="js/products.js?v=20261227a"></script>
+  <script src="js/products.js?v=20261227b"></script>
   <a class="email-float" href="mailto:Gamewizcapetown@gmail.com" aria-label="Email Gamewiztech ZA">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path fill="#fff" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
